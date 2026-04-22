@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Examination Session</title>
+    <style>
+        :root {
+            --primary-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --accent: #4f46e5;
+            --text-main: #1e293b;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+            margin: 0; 
+            background-color: var(--primary-bg); 
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Modern Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .portal-logo { font-weight: 800; color: var(--accent); font-size: 1.2rem; }
+
+        .timer-box {
+            background: #f1f5f9;
+            padding: 8px 20px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .timer-warning { 
+            background: var(--danger) !important; 
+            color: white !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; padding-bottom: 100px; }
+
+        .question-card { 
+            background: var(--card-bg); 
+            border: 1px solid #e2e8f0; 
+            padding: 30px; 
+            margin-bottom: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .question-meta {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; }
+
+        /* Option Styling */
+        .option-label {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid #f1f5f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover { background: #f8fafc; border-color: #cbd5e1; }
+        
+        input[type="radio"]:checked + span { color: var(--accent); font-weight: bold; }
+        input[type="radio"] { margin-right: 12px; transform: scale(1.2); }
+
+        /* Code Editor Style Textarea */
+        .code-editor {
+            width: 100%;
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            border: none;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .submit-section {
+            background: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 0;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .submit-btn { 
+            background: var(--success); 
+            color: white; 
+            border: none; 
+            padding: 15px 50px; 
+            border-radius: 8px; 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #059669; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="portal-logo">SECURE EXAM v2.0</div>
+        <div id="timerBar" class="timer-box">
+            <span style="font-size: 1rem; opacity: 0.7;">⏳ Time Left:</span>
+            <span id="clock">--:--</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <form id="examForm" action="/submit_exam" method="POST">
+            {% for q in questions %}
+            <div class="question-card">
+                <div class="question-meta">
+                    <span>Question {{ loop.index }}</span>
+                    <span>Type: {{ q.type | upper }}</span>
+                </div>
+                
+                <div class="question-text">{{ q.question_text }}</div>
+                
+                {% if q.type == 'mock' %}
+                    <label class="option-label">
+                        <input type="radio" name="ans_{{ q.id }}" value="A" required> <span>A) {{ q.opt_a }}</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="ans_{{ q.id }}" value="B"> <span>B) {{ q.opt_b }}</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="ans_{{ q.id }}" value="C"> <span>C) {{ q.opt_c }}</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="ans_{{ q.id }}" value="D"> <span>D) {{ q.opt_d }}</span>
+                    </label>
+                {% else %}
+                    <textarea name="ans_{{ q.id }}" class="code-editor" rows="12" placeholder="// Type your code solution here..."></textarea>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" onclick="return confirm('Are you sure you want to submit the exam?')">Finalize & Submit All</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Total time logic
+        let totalSeconds = 0;
+        {% for q in questions %}
+            if ("{{ q.type }}" === "coding") {
+                totalSeconds += 600; // 10 minutes per coding question
+            } else {
+                totalSeconds += 60;  // 1 minute per mock question
+            }
+        {% endfor %}
+
+        function startTimer() {
+            const clockDisplay = document.getElementById('clock');
+            const timerBar = document.getElementById('timerBar');
+
+            const countdown = setInterval(() => {
+                let minutes = Math.floor(totalSeconds / 60);
+                let seconds = totalSeconds % 60;
+                
+                clockDisplay.innerText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (totalSeconds < 120) {
+                    timerBar.classList.add('timer-warning');
+                }
+
+                if (totalSeconds <= 0) {
+                    clearInterval(countdown);
+                    alert("Session Timed Out! Auto-submitting your progress.");
+                    window.onbeforeunload = null; // Disable the exit warning
+                    document.getElementById('examForm').submit();
+                }
+
+                totalSeconds--;
+            }, 1000);
+        }
+
+        // Security: Prevent accidental exit
+        window.onbeforeunload = function() {
+            return "Exam is in progress. Are you sure you want to leave? Your progress may be lost.";
+        };
+
+        // Disable warning on form submit
+        document.getElementById('examForm').onsubmit = function() {
+            window.onbeforeunload = null;
+        };
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>

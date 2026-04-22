@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wistora IQ Solutions | Campus Recruitment Portal</title>
+    <style>
+        :root {
+            --primary-cyan: #00b4e5;
+            --navy-dark: #1e2a5a;
+            --text-gray: #4b5563;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: var(--navy-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 7%;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-wi { font-size: 2.2rem; font-weight: 900; color: var(--primary-cyan); letter-spacing: -2px; }
+        .logo-text { line-height: 1; font-weight: 800; color: var(--navy-dark); font-size: 1.1rem; text-transform: uppercase; }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--navy-dark); font-weight: 600; font-size: 0.9rem; }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 80px 7%;
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+            min-height: 70vh;
+        }
+
+        .hero-content { flex: 1; padding-right: 50px; }
+        .tagline { color: var(--primary-cyan); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.8rem; margin-bottom: 1rem; }
+        h1 { font-size: 3.5rem; line-height: 1.1; margin: 0 0 1.5rem 0; font-weight: 900; }
+        h1 span { color: var(--primary-cyan); }
+        .hero-p { font-size: 1.1rem; color: var(--text-gray); line-height: 1.7; margin-bottom: 2.5rem; max-width: 550px; }
+
+        .btn-exam {
+            background: var(--primary-cyan);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0, 180, 229, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-exam:hover { transform: translateY(-3px); background: #00a1cc; }
+
+        /* Registration Form Section */
+        #register {
+            padding: 100px 7%;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+        }
+
+        .registration-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            border-top: 5px solid var(--primary-cyan);
+        }
+
+        .registration-card h2 { margin-top: 0; font-size: 1.8rem; text-align: center; }
+        .registration-card p { text-align: center; color: var(--text-gray); margin-bottom: 30px; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: var(--navy-dark); }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus { outline: none; border-color: var(--primary-cyan); background: #f0f9ff; }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--navy-dark);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: var(--primary-cyan); }
+
+        /* Bottom Info */
+        .placement-info {
+            background: var(--navy-dark);
+            padding: 50px 7%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .info-card h4 { color: var(--primary-cyan); font-size: 2rem; margin: 0 0 10px 0; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 40px 7%; }
+            .hero-content { padding-right: 0; }
+            h1 { font-size: 2.5rem; }
+            .placement-info { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo-container">
+            <div class="logo-wi">WI</div>
+            <div class="logo-text">Wistora IQ<br>Solutions</div>
+        </a>
+        <div class="nav-links">
+            <a href="#register">Register</a>
+            <a href="/login" style="color: var(--primary-cyan);">Staff Portal</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tagline">Innovative Spaces - Limitless Ideas</div>
+            <h1>Your Future in <span>Tech</span> Starts Here.</h1>
+            <p class="hero-p">
+                Welcome to the Wistora IQ Placement Portal. Provide your details below to unlock the recruitment exam and join our 2026 developer batch.
+            </p>
+            <a href="#register" class="btn-exam">Get Started <span>↓</span></a>
+        </div>
+        <div style="flex:1; text-align: right;" class="hide-mobile">
+            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=800" alt="Student" style="width: 100%; max-width: 500px; border-radius: 20px;">
+        </div>
+    </section>
+
+    <section id="register">
+        <div class="registration-card">
+            <h2>Candidate Registration</h2>
+            <p>Enter your details to proceed to the examination.</p>
+            
+            <form action="/start_exam" method="POST">
+                <div class="form-group">
+                    <label>FULL NAME</label>
+                    <input type="text" name="student_name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" name="student_email" placeholder="email@college.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label>PHONE NUMBER</label>
+                    <input type="text" name="student_phone" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Proceed to Exam →</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="placement-info">
+        <div class="info-card">
+            <h4>2026 Batch</h4>
+            <p>Registration currently open for final-year students</p>
+        </div>
+        <div class="info-card">
+            <h4>Direct Hire</h4>
+            <p>Simplified interview process for top performers</p>
+        </div>
+        <div class="info-card">
+            <h4>Industry Ready</h4>
+            <p>Curriculum designed by active software developers</p>
+        </div>
+    </section>
+
+</body>
+</html>

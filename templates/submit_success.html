@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Successful | Wistora IQ</title>
+    <style>
+        :root {
+            --primary-cyan: #00b4e5;
+            --navy-dark: #1e2a5a;
+            --success-green: #10b981;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg);
+            color: var(--navy-dark);
+        }
+
+        .success-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Success Animation Icon */
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: #ecfdf5;
+            color: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 { font-size: 1.8rem; margin: 0 0 10px 0; font-weight: 800; }
+        p { color: #64748b; line-height: 1.6; margin-bottom: 30px; }
+
+        .submission-details {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .detail-row span:first-child { color: #64748b; font-weight: 500; }
+        .detail-row span:last-child { color: var(--navy-dark); font-weight: 700; }
+
+        .btn-home {
+            background: var(--primary-cyan);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 15px rgba(0, 180, 229, 0.2);
+        }
+
+        .btn-home:hover {
+            background: var(--navy-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 20px rgba(30, 42, 90, 0.2);
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <div class="icon-circle">
+            ✓
+        </div>
+        
+        <h1>Exam Submitted!</h1>
+        <p>Thank you for participating in the Wistora IQ Recruitment Process. Your responses have been recorded successfully.</p>
+
+        <div class="submission-details">
+            <div class="detail-row">
+                <span>Candidate</span>
+                <span>{{ student_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span>Ref ID</span>
+                <span>#{{ student_id }}</span>
+            </div>
+            <div class="detail-row">
+                <span>Status</span>
+                <span style="color: var(--success-green);">Under Review</span>
+            </div>
+        </div>
+
+        <a href="/" class="btn-home">Return to Homepage</a>
+
+        <div class="footer-note">
+            Our recruitment team will review your coding logic and contact you via email for the next interview round.
+        </div>
+    </div>
+
+</body>
+</html>

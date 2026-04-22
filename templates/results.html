@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Management | Exam Portal</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            margin: 0; 
+            background-color: var(--bg); 
+            color: var(--primary);
+        }
+
+        /* Top Bar */
+        header {
+            background: var(--primary);
+            padding: 1rem 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 0 20px; 
+        }
+
+        .card { 
+            background: var(--card); 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover { color: var(--accent); }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        h1 { margin: 0; font-size: 1.75rem; font-weight: 800; }
+
+        .btn-csv {
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-csv:hover { background: #059669; transform: translateY(-1px); }
+
+        /* Table Design */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { 
+            text-align: left; 
+            padding: 15px; 
+            background: #f8fafc; 
+            color: #64748b; 
+            font-weight: 600; 
+            font-size: 0.8rem; 
+            text-transform: uppercase;
+            border-bottom: 2px solid #edf2f7;
+        }
+        
+        td { padding: 15px; border-bottom: 1px solid #edf2f7; font-size: 0.95rem; }
+
+        .student-info div { font-weight: 700; color: var(--primary); }
+        .student-info small { color: #64748b; font-family: monospace; }
+
+        .score-pill {
+            background: #f1f5f9;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Form styling inside table */
+        .grading-form { display: flex; gap: 8px; }
+        .score-input {
+            width: 60px;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-save {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .details-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-marked { background: #d1fae5; color: #065f46; }
+
+        .rank { font-weight: 800; color: #94a3b8; width: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight: 800; letter-spacing: 1px;">EXAM MANAGEMENT</div>
+    <div style="font-size: 0.8rem; opacity: 0.8;">Administrator Session</div>
+</header>
+
+<div class="container">
+    <a href="/staff" class="back-btn">← Return to Dashboard</a>
+    
+    <div class="card">
+        <div class="header-actions">
+            <div>
+                <h1>Student Results</h1>
+                <p style="color: #64748b; margin: 5px 0 0 0; font-size: 0.9rem;">Analyze performance and manually grade coding responses.</p>
+            </div>
+            <a href="/download_results" class="btn-csv">
+                <span>📥</span> Download Report (CSV)
+            </a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Student Details</th>
+                    <th>Score</th>
+                    <th>Manual Grade</th>
+                    <th>Review</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in results %}
+                <tr>
+                    <td class="rank">#{{ loop.index }}</td>
+                    <td class="student-info">
+                        <div>{{ s.name }}</div>
+                        <small>{{ s.phone }} | {{ s.email }}</small>
+                    </td>
+                    <td><span class="score-pill">{{ s.score if s.score != None else '0' }}</span></td>
+                    <td>
+                        <form action="/update_marks/{{ s.id }}" method="POST" class="grading-form">
+                            <input type="number" name="manual_score" class="score-input" value="{{ s.score if s.score != None else 0 }}">
+                            <button type="submit" class="btn-save">Update</button>
+                        </form>
+                    </td>
+                    <td>
+                        <a href="/view_answers/{{ s.id }}" class="details-link">View Submissions →</a>
+                    </td>
+                    <td>
+                        {% if s.status == 'Marked' %}
+                            <span class="badge badge-marked">Graded</span>
+                        {% else %}
+                            <span class="badge badge-pending">Review Needed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; color: #94a3b8; padding: 60px 0;">
+                        No student submissions found in the database.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
